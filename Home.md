@@ -6,7 +6,7 @@ The main idea is to make this plugin mechanism global and source code independen
 
 Let's look how classes get wrapped by PluginManager on autoload:
 
-![Classes Wrapping](wrap.gif)
+[[wrap.gif|alt=Classes Wrapping]]
 
 So, as you see, it doesn't require a lot of changes to integrate with your project. You have just to call it in your autoloader and check return code. If it isn't success, you have to perform autoloading in regular way.
 
@@ -109,7 +109,8 @@ As you see, each method gets replaced by a generated one and two calls to Plugin
 
 ***This is the example with GenericPlugin class which is an abstract entity only***
 
-![Method calls](test_class_calls.png)
+[[test_class_calls.png|alt=Method calls]]
+
 Because PluginManager wraps all methods, you're able to catch events even for protected and private methods as well.
 
 # Static classes wrapping
@@ -118,8 +119,8 @@ Static classes are successfully wrapped by PluginManager. You will not feel the 
 
 Let's see how static classes get wrapped:
 
-![Static class wrapping](static_transport.png)
+[[static_transport.png|alt=Static class wrapping]]
 
 So, your plugin will get 'fake' object, which delegates method calls to the static one it is linked with. The next picture shows this process:
 
-![Dynamical call to static object](transport_call.png)
+[[transport_call.png|alt=Dynamical call to static object]]
